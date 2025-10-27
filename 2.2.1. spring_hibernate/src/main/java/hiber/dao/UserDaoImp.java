@@ -23,12 +23,14 @@ public class UserDaoImp implements UserDao {
    @Override
    @SuppressWarnings("unchecked")
    public List<User> listUsers() {
-      TypedQuery<User> query=sessionFactory.getCurrentSession().createQuery("from User");
+      TypedQuery<User> query = sessionFactory.getCurrentSession()
+              .createQuery("SELECT user FROM User user JOIN FETCH user.car", User.class);
       return query.getResultList();
    }
    @Override
    public User findUserByCarModelAndSeries(String model, int series) {
-      String hql = "SELECT user FROM User user JOIN user.car car WHERE car.model = :model AND car.series = :series";
+      String hql = "SELECT user FROM User user JOIN FETCH user.car car WHERE car.model = :model AND car.series = :series";
+
       return sessionFactory.getCurrentSession().createQuery(hql, User.class)
               .setParameter("model", model)
               .setParameter("series", series)
